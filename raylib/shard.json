@@ -20,23 +20,17 @@
       "-Werror=implicit-function-declaration"
     ]
   },
-  "includes": [
-    "vendor/src",
-    "vendor/src/external/glfw/include"
-  ],
-  "sources": [
-    "vendor/src/rcore.c",
-    "vendor/src/rshapes.c",
-    "vendor/src/rtextures.c",
-    "vendor/src/rtext.c",
-    "vendor/src/rmodels.c",
-    "vendor/src/raudio.c",
-    "vendor/src/rglfw.c",
-    "vendor/src/external/glfw/include"
-  ],
-  "exports": [
-    "vendor/src"
-  ],
+  "includes": {
+    "vendor/src": ["raylib.h", "raymath.h", "rlgl.h"],
+    "vendor/src/external/glfw/include": ["*"]
+  },
+  "sources": {
+    "vendor/src": ["rcore.c", "rshapes.c", "rtextures.c", "rtext.c", "rmodels.c", "raudio.c", "rglfw.c"],
+    "vendor/src/external/glfw/include": ["*"]
+  },
+  "exports": {
+    "vendor/src": ["raylib.h", "raymath.h", "rlgl.h"]
+  },
   "?platform:darwin": {
     "options": {
       "compileExtra": ["-x", "objective-c", "-DGL_SILENCE_DEPRECATION"]

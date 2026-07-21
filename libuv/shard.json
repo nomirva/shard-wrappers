@@ -4,10 +4,12 @@
     "prebuild": "[ -d vendor ] || git clone --depth 1 --branch v1.52.1 https://github.com/libuv/libuv.git vendor",
     "preclean": "rm -rf vendor"
   },
-  "exports": [
-    "vendor/include",
-    "vendor/src"
-  ],
+  "includes": {
+    "vendor/include": ["uv.h", "uv"]
+  },
+  "exports": {
+    "vendor/include": ["uv.h", "uv"]
+  },
   "options": {
     "standard": "gnu11",
     "warnings": "extra",
@@ -21,48 +23,13 @@
       "_LARGEFILE_SOURCE"
     ]
   },
-  "sources": [
-    "vendor/src/fs-poll.c",
-    "vendor/src/idna.c",
-    "vendor/src/inet.c",
-    "vendor/src/random.c",
-    "vendor/src/strscpy.c",
-    "vendor/src/strtok.c",
-    "vendor/src/thread-common.c",
-    "vendor/src/threadpool.c",
-    "vendor/src/timer.c",
-    "vendor/src/uv-common.c",
-    "vendor/src/uv-data-getter-setters.c",
-    "vendor/src/version.c"
-  ],
+  "sources": {
+    "vendor/src": ["fs-poll.c", "idna.c", "inet.c", "random.c", "strscpy.c", "strtok.c", "thread-common.c", "threadpool.c", "timer.c", "uv-common.c", "uv-data-getter-setters.c", "version.c"]
+  },
   "?platform:darwin": {
-    "sources": [
-      "vendor/src/unix/async.c",
-      "vendor/src/unix/core.c",
-      "vendor/src/unix/dl.c",
-      "vendor/src/unix/fs.c",
-      "vendor/src/unix/getaddrinfo.c",
-      "vendor/src/unix/getnameinfo.c",
-      "vendor/src/unix/loop-watcher.c",
-      "vendor/src/unix/loop.c",
-      "vendor/src/unix/pipe.c",
-      "vendor/src/unix/poll.c",
-      "vendor/src/unix/process.c",
-      "vendor/src/unix/random-devurandom.c",
-      "vendor/src/unix/signal.c",
-      "vendor/src/unix/stream.c",
-      "vendor/src/unix/tcp.c",
-      "vendor/src/unix/thread.c",
-      "vendor/src/unix/tty.c",
-      "vendor/src/unix/udp.c",
-      "vendor/src/unix/darwin.c",
-      "vendor/src/unix/darwin-proctitle.c",
-      "vendor/src/unix/fsevents.c",
-      "vendor/src/unix/proctitle.c",
-      "vendor/src/unix/bsd-ifaddrs.c",
-      "vendor/src/unix/kqueue.c",
-      "vendor/src/unix/random-getentropy.c"
-    ],
+    "sources": {
+      "vendor/src/unix": ["async.c", "core.c", "dl.c", "fs.c", "getaddrinfo.c", "getnameinfo.c", "loop-watcher.c", "loop.c", "pipe.c", "poll.c", "process.c", "random-devurandom.c", "signal.c", "stream.c", "tcp.c", "thread.c", "tty.c", "udp.c", "darwin.c", "darwin-proctitle.c", "fsevents.c", "proctitle.c", "bsd-ifaddrs.c", "kqueue.c", "random-getentropy.c"]
+    },
     "options": {
       "defines": [
         "_DARWIN_UNLIMITED_SELECT=1",
@@ -77,31 +44,9 @@
     ]
   },
   "?platform:linux": {
-    "sources": [
-      "vendor/src/unix/async.c",
-      "vendor/src/unix/core.c",
-      "vendor/src/unix/dl.c",
-      "vendor/src/unix/fs.c",
-      "vendor/src/unix/getaddrinfo.c",
-      "vendor/src/unix/getnameinfo.c",
-      "vendor/src/unix/loop-watcher.c",
-      "vendor/src/unix/loop.c",
-      "vendor/src/unix/pipe.c",
-      "vendor/src/unix/poll.c",
-      "vendor/src/unix/process.c",
-      "vendor/src/unix/random-devurandom.c",
-      "vendor/src/unix/signal.c",
-      "vendor/src/unix/stream.c",
-      "vendor/src/unix/tcp.c",
-      "vendor/src/unix/thread.c",
-      "vendor/src/unix/tty.c",
-      "vendor/src/unix/udp.c",
-      "vendor/src/unix/linux.c",
-      "vendor/src/unix/procfs-exepath.c",
-      "vendor/src/unix/random-getrandom.c",
-      "vendor/src/unix/random-sysctl-linux.c",
-      "vendor/src/unix/proctitle.c"
-    ],
+    "sources": {
+      "vendor/src/unix": ["async.c", "core.c", "dl.c", "fs.c", "getaddrinfo.c", "getnameinfo.c", "loop-watcher.c", "loop.c", "pipe.c", "poll.c", "process.c", "random-devurandom.c", "signal.c", "stream.c", "tcp.c", "thread.c", "tty.c", "udp.c", "linux.c", "procfs-exepath.c", "random-getrandom.c", "random-sysctl-linux.c", "proctitle.c"]
+    },
     "options": {
       "defines": [
         "_GNU_SOURCE",
@@ -116,33 +61,9 @@
     ]
   },
   "?platform:win32": {
-    "sources": [
-      "vendor/src/win/async.c",
-      "vendor/src/win/core.c",
-      "vendor/src/win/detect-wakeup.c",
-      "vendor/src/win/dl.c",
-      "vendor/src/win/error.c",
-      "vendor/src/win/fs.c",
-      "vendor/src/win/fs-event.c",
-      "vendor/src/win/getaddrinfo.c",
-      "vendor/src/win/getnameinfo.c",
-      "vendor/src/win/handle.c",
-      "vendor/src/win/loop-watcher.c",
-      "vendor/src/win/pipe.c",
-      "vendor/src/win/poll.c",
-      "vendor/src/win/process.c",
-      "vendor/src/win/process-stdio.c",
-      "vendor/src/win/signal.c",
-      "vendor/src/win/snprintf.c",
-      "vendor/src/win/stream.c",
-      "vendor/src/win/tcp.c",
-      "vendor/src/win/thread.c",
-      "vendor/src/win/tty.c",
-      "vendor/src/win/udp.c",
-      "vendor/src/win/util.c",
-      "vendor/src/win/winapi.c",
-      "vendor/src/win/winsock.c"
-    ],
+    "sources": {
+      "vendor/src/win": ["async.c", "core.c", "detect-wakeup.c", "dl.c", "error.c", "fs.c", "fs-event.c", "getaddrinfo.c", "getnameinfo.c", "handle.c", "loop-watcher.c", "pipe.c", "poll.c", "process.c", "process-stdio.c", "signal.c", "snprintf.c", "stream.c", "tcp.c", "thread.c", "tty.c", "udp.c", "util.c", "winapi.c", "winsock.c"]
+    },
     "options": {
       "defines": [
         "WIN32_LEAN_AND_MEAN",
