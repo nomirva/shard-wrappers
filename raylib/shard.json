@@ -1,0 +1,62 @@
+{
+  "version": "6.0.0",
+  "scripts": {
+    "prebuild": "[ -d vendor ] || git clone --depth 1 --branch 6.0 https://github.com/raysan5/raylib.git vendor",
+    "preclean": "rm -rf vendor"
+  },
+  "options": {
+    "standard": "c99",
+    "optimize": "1",
+    "warnings": "default",
+    "defines": [
+      "PLATFORM_DESKTOP_GLFW",
+      "GRAPHICS_API_OPENGL_33",
+      "_GNU_SOURCE"
+    ],
+    "compileExtra": [
+      "-Wno-missing-braces",
+      "-Werror=pointer-arith",
+      "-fno-strict-aliasing",
+      "-Werror=implicit-function-declaration"
+    ]
+  },
+  "includes": [
+    "vendor/src",
+    "vendor/src/external/glfw/include"
+  ],
+  "sources": [
+    "vendor/src/rcore.c",
+    "vendor/src/rshapes.c",
+    "vendor/src/rtextures.c",
+    "vendor/src/rtext.c",
+    "vendor/src/rmodels.c",
+    "vendor/src/raudio.c",
+    "vendor/src/rglfw.c",
+    "vendor/src/external/glfw/include"
+  ],
+  "exports": [
+    "vendor/src"
+  ],
+  "?platform:darwin": {
+    "options": {
+      "compileExtra": ["-x", "objective-c", "-DGL_SILENCE_DEPRECATION"]
+    },
+    "depend": [
+      "framework:OpenGL",
+      "framework:Cocoa",
+      "framework:IOKit",
+      "framework:CoreAudio",
+      "framework:CoreVideo"
+    ]
+  },
+  "?platform:win32": {
+    "options": {
+      "compileExtra": ["-DUNICODE"]
+    },
+    "depend": [
+      "sys:opengl32",
+      "sys:gdi32",
+      "sys:winmm"
+    ]
+  }
+}
