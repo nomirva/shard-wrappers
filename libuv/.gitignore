@@ -1,0 +1,4 @@
+.shard/
+target/
+modules
+vendor
