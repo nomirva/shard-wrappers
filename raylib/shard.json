@@ -11,6 +11,7 @@
     "defines": [
       "PLATFORM_DESKTOP_GLFW",
       "GRAPHICS_API_OPENGL_33",
+      "SUPPORT_GPU_SKINNING=1",
       "_GNU_SOURCE"
     ],
     "compileExtra": [
