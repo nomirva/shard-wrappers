@@ -4,7 +4,7 @@
     "prebuild": "[ -d vendor ] || git clone --depth 1 --branch v1.52.1 https://github.com/libuv/libuv.git vendor",
     "preclean": "rm -rf vendor"
   },
-  "includes": {
+  "imports": {
     "vendor/include": ["uv.h", "uv"]
   },
   "exports": {

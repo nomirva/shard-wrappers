@@ -21,7 +21,7 @@
       "-Werror=implicit-function-declaration"
     ]
   },
-  "includes": {
+  "imports": {
     "vendor/src": ["raylib.h", "raymath.h", "rlgl.h"],
     "vendor/src/external/glfw/include": ["*"]
   },
