@@ -1,7 +1,7 @@
 {
   "version": "6.0.0",
   "scripts": {
-    "prebuild": "[ -d vendor ] || git clone --depth 1 --branch 6.0 https://github.com/raysan5/raylib.git vendor",
+    "preload": "[ -d vendor ] || git clone --depth 1 --branch 6.0 https://github.com/raysan5/raylib.git vendor",
     "preclean": "rm -rf vendor"
   },
   "options": {

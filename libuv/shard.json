@@ -1,7 +1,7 @@
 {
   "version": "1.52.1",
   "scripts": {
-    "prebuild": "[ -d vendor ] || git clone --depth 1 --branch v1.52.1 https://github.com/libuv/libuv.git vendor",
+    "preload": "[ -d vendor ] || git clone --depth 1 --branch v1.52.1 https://github.com/libuv/libuv.git vendor",
     "preclean": "rm -rf vendor"
   },
   "imports": {
@@ -11,7 +11,10 @@
     "vendor/include": ["uv.h", "uv"]
   },
   "options": {
-    "standard": "gnu11",
+    "standard": {
+      "version": "gnu11",
+      "support": ["c11"]
+    },
     "warnings": "extra",
     "compileExtra": [
       "-fvisibility=hidden",
