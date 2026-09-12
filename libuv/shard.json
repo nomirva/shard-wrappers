@@ -13,7 +13,7 @@
   "options": {
     "standard": {
       "version": "gnu11",
-      "support": ["c11"]
+      "support": "c11"
     },
     "warnings": "extra",
     "compileExtra": [
